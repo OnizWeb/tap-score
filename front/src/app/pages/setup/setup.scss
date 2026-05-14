@@ -177,6 +177,11 @@ input:focus {
   background: linear-gradient(180deg, #5eff75, #16b936);
 }
 
+.history-button {
+  margin-top: 10px;
+  background: linear-gradient(180deg, #b94fff, var(--purple));
+}
+
 @media (max-width: 380px) {
   .setup-page {
     padding: 10px;

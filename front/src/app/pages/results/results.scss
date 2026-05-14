@@ -224,6 +224,10 @@ button:active {
   background: linear-gradient(180deg, #ff6d7d, var(--red));
 }
 
+.history-button {
+  background: linear-gradient(180deg, #b94fff, var(--purple));
+}
+
 @media (max-height: 700px) {
   .results-page {
     gap: 10px;

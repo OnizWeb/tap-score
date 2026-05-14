@@ -1,0 +1,44 @@
+<main class="history-page">
+  <header class="history-header">
+    <h1>Historique</h1>
+  </header>
+
+  @if (games().length === 0) {
+    <section class="empty-card">
+      <p>Aucune partie enregistrée</p>
+    </section>
+  } @else {
+    <section class="games-list">
+      @for (game of games(); track game.id; let index = $index) {
+        <article class="game-card">
+          <header class="game-card__header">
+            <span class="game-card__number">Partie #{{ games().length - index }}</span>
+            <span class="game-card__date">{{ game.date | date:'dd/MM/yy · HH:mm' }}</span>
+          </header>
+
+          <div class="game-card__players">
+            @for (player of game.players; track player.id; let rank = $index) {
+              <div class="player-row" [class.player-row--winner]="rank === 0">
+                <span class="player-row__rank">#{{ rank + 1 }}</span>
+                <span class="player-row__name">{{ player.name }}</span>
+                <span class="player-row__score">{{ player.score }} pts</span>
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </section>
+  }
+
+  <footer class="actions">
+    @if (games().length > 0) {
+      <button type="button" class="clear-button" (click)="clearHistory()">
+        Effacer l'historique
+      </button>
+    }
+
+    <button type="button" class="new-game-button" (click)="newGame()">
+      Nouvelle partie
+    </button>
+  </footer>
+</main>

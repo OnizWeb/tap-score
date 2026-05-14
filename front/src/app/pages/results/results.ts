@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ScoreService } from '../../core/services/score.service';
+import { HistoryService } from '../../core/services/history.service';
 
 @Component({
   selector: 'app-results',
@@ -8,9 +9,14 @@ import { ScoreService } from '../../core/services/score.service';
   templateUrl: './results.html',
   styleUrl: './results.scss',
 })
-export class Results {
+export class Results implements OnInit {
   private readonly scoreService = inject(ScoreService);
+  private readonly historyService = inject(HistoryService);
   private readonly router = inject(Router);
+
+  ngOnInit(): void {
+    this.historyService.saveGame(this.scoreService.players);
+  }
 
   get ranking() {
     return [...this.scoreService.players].sort((a, b) => b.score - a.score);
@@ -28,5 +34,9 @@ export class Results {
   newGame(): void {
     this.scoreService.clearGame();
     this.router.navigate(['/setup']);
+  }
+
+  goToHistory(): void {
+    this.router.navigate(['/history']);
   }
 }

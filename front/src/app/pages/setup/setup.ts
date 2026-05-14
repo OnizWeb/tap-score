@@ -39,6 +39,10 @@ export class Setup {
     this.router.navigate(['/game']);
   }
 
+  goToHistory(): void {
+    this.router.navigate(['/history']);
+  }
+
   trackByIndex(index: number): number {
     return index;
   }

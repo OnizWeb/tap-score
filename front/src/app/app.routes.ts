@@ -23,6 +23,11 @@ export const routes: Routes = [
       import('./pages/results/results').then((c) => c.Results),
   },
   {
+    path: 'history',
+    loadComponent: () =>
+      import('./pages/history/history').then((c) => c.History),
+  },
+  {
     path: '**',
     redirectTo: 'setup',
   },
