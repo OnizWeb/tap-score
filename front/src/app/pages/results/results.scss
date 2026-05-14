@@ -1,0 +1,244 @@
+
+:host {
+  display: block;
+
+  --black: #111;
+  --blue: #0786ff;
+  --dark-blue: #0647aa;
+  --yellow: #ffd21c;
+  --orange: #ff8a00;
+  --purple: #982cff;
+  --pink: #ff38c8;
+  --green: #31e35b;
+  --red: #ff3158;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.results-page {
+  min-height: 100dvh;
+  padding: 14px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 14px;
+  color: white;
+  font-family: "Open Sans", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.28), transparent 28%),
+    linear-gradient(180deg, #0a9bff 0%, #0866de 52%, #043899 100%);
+  overflow: hidden;
+}
+
+.results-header {
+  display: grid;
+  gap: 12px;
+}
+
+h1 {
+  margin: 4px 0 0;
+  text-align: center;
+  font-family: "Luckiest Guy", cursive;
+  font-size: clamp(2.1rem, 10vw, 3.2rem);
+  letter-spacing: 1px;
+  color: var(--yellow);
+  text-shadow:
+    4px 4px 0 #000,
+    -2px -2px 0 #000,
+    0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.winner-card {
+  width: 100%;
+  padding: 14px;
+  border: 5px solid var(--black);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fff06a, #ffd21c 45%, #ff9100);
+  color: #111;
+  text-align: center;
+  box-shadow:
+    7px 8px 0 rgba(0, 0, 0, 0.35),
+    inset 0 5px 0 rgba(255, 255, 255, 0.35);
+  transform: skewX(-2deg);
+}
+
+.winner-card > * {
+  transform: skewX(2deg);
+}
+
+.winner-card__label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+  font-weight: 1000;
+  text-transform: uppercase;
+}
+
+.winner-card strong {
+  display: block;
+  font-family: "Luckiest Guy", cursive;
+  font-size: clamp(2rem, 9vw, 3rem);
+  line-height: 1;
+  color: white;
+  text-shadow:
+    4px 4px 0 #000,
+    -2px -2px 0 #000;
+}
+
+.winner-card span:last-child {
+  display: block;
+  margin-top: 4px;
+  font-weight: 1000;
+}
+
+.ranking-card {
+  min-height: 0;
+  padding: 14px;
+  border: 5px solid var(--black);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #1097ff 0%, #0864d8 100%);
+  box-shadow:
+    7px 8px 0 rgba(0, 0, 0, 0.35),
+    inset 0 5px 0 rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-family: "Luckiest Guy", cursive;
+  font-size: 1.5rem;
+  color: var(--yellow);
+  text-shadow:
+    3px 3px 0 #000,
+    -1px -1px 0 #000;
+}
+
+.ranking-list {
+  display: grid;
+  gap: 10px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.ranking-list::-webkit-scrollbar {
+  display: none;
+}
+
+.ranking-item {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 4px solid var(--black);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #8727ff, #d734ff);
+  box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+.ranking-item--winner {
+  background: linear-gradient(180deg, #fff06a, #ffd21c 45%, #ff9100);
+}
+
+.ranking-item__rank {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 4px solid var(--black);
+  border-radius: 14px;
+  background: white;
+  color: #111;
+  font-family: "Luckiest Guy", cursive;
+  font-size: 1.2rem;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18);
+}
+
+.ranking-item__player {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.ranking-item__player strong {
+  overflow: hidden;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 1000;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.ranking-item__player span {
+  color: white;
+  font-weight: 900;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.ranking-item--winner .ranking-item__player strong,
+.ranking-item--winner .ranking-item__player span {
+  color: #111;
+  text-shadow: none;
+}
+
+.actions {
+  display: grid;
+  gap: 10px;
+}
+
+button {
+  width: 100%;
+  min-height: 56px;
+  border: 4px solid var(--black);
+  border-radius: 16px;
+  padding: 12px;
+  font-family: "Luckiest Guy", cursive;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  color: white;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #000;
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.2),
+    0 5px 0 rgba(0, 0, 0, 0.35);
+  touch-action: manipulation;
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.2),
+    0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.replay-button {
+  background: linear-gradient(180deg, #5eff75, #16b936);
+}
+
+.new-game-button {
+  background: linear-gradient(180deg, #ff6d7d, var(--red));
+}
+
+@media (max-height: 700px) {
+  .results-page {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .winner-card {
+    padding: 10px;
+  }
+
+  .ranking-card {
+    padding: 10px;
+  }
+
+  button {
+    min-height: 50px;
+  }
+}

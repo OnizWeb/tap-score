@@ -1,0 +1,223 @@
+
+:host {
+  display: block;
+
+  --black: #111;
+  --blue: #0786ff;
+  --dark-blue: #0647aa;
+  --yellow: #ffd21c;
+  --orange: #ff8a00;
+  --purple: #982cff;
+  --pink: #ff38c8;
+  --green: #31e35b;
+  --red: #ff3158;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.game-page {
+  height: 100dvh;
+  padding: 12px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+  overflow: hidden;
+  color: white;
+  font-family: "Open Sans", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.28), transparent 28%),
+    linear-gradient(180deg, #0a9bff 0%, #0866de 52%, #043899 100%);
+}
+
+.game-header {
+  display: grid;
+  grid-template-columns: 1fr 92px;
+  align-items: center;
+  gap: 10px;
+}
+
+h1 {
+  margin: 0;
+  text-align: left;
+  font-family: "Luckiest Guy", cursive;
+  font-size: clamp(2rem, 9vw, 3rem);
+  letter-spacing: 1px;
+  color: var(--yellow);
+  text-shadow:
+    4px 4px 0 #000,
+    -2px -2px 0 #000,
+    0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+button {
+  border: 4px solid var(--black);
+  font-family: "Luckiest Guy", cursive;
+  color: white;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #000;
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.2),
+    0 5px 0 rgba(0, 0, 0, 0.35);
+  touch-action: manipulation;
+}
+
+button:active {
+  transform: translateY(3px) scale(0.98);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.2),
+    0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.end-button {
+  min-height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ff6d7d, var(--red));
+  font-size: 0.95rem;
+}
+
+.players-grid {
+  min-height: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.players-grid--1 {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.players-grid--2 {
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(2, 1fr);
+}
+
+.players-grid--3 {
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(3, 1fr);
+}
+
+.players-grid--4 {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+
+.players-grid--5,
+.players-grid--6 {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+}
+
+.player-zone {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1097ff 0%, #0864d8 100%);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  justify-items: center;
+}
+
+.player-zone:nth-child(2) {
+  background: linear-gradient(180deg, #8727ff, #d734ff);
+}
+
+.player-zone:nth-child(3) {
+  background: linear-gradient(180deg, #fff06a, #ffd21c 45%, #ff9100);
+}
+
+.player-zone:nth-child(4) {
+  background: linear-gradient(180deg, #5eff75, #16b936);
+}
+
+.player-zone:nth-child(5) {
+  background: linear-gradient(180deg, #ff6d7d, #ff3158);
+}
+
+.player-zone:nth-child(6) {
+  background: linear-gradient(180deg, #38e8ff, #0864d8);
+}
+
+.player-zone::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.26) 0 34px, transparent 36px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%) 0 0 / 32px 32px;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.player-zone__name,
+.player-zone__score,
+.player-zone__hint {
+  position: relative;
+  z-index: 1;
+}
+
+.player-zone__name {
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 3px solid var(--black);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  font-family: "Open Sans", sans-serif;
+  font-size: clamp(0.75rem, 3.5vw, 1rem);
+  font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-zone__score {
+  font-family: "Luckiest Guy", cursive;
+  font-size: clamp(3.2rem, 18vw, 6rem);
+  line-height: 1;
+  color: white;
+  text-shadow:
+    5px 5px 0 #000,
+    -2px -2px 0 #000,
+    0 7px 0 rgba(0, 0, 0, 0.22);
+}
+
+.player-zone__hint {
+  width: 46px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--black);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff06a, #ff9100);
+  color: #111;
+  font-size: 0.9rem;
+  text-shadow: none;
+}
+
+@media (max-height: 700px) {
+  .game-page {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .player-zone {
+    border-radius: 18px;
+    padding: 8px;
+  }
+
+  .player-zone__score {
+    font-size: clamp(2.5rem, 15vw, 4.8rem);
+  }
+
+  .player-zone__hint {
+    display: none;
+  }
+}

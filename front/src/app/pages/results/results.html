@@ -1,0 +1,43 @@
+<main class="results-page">
+  <header class="results-header">
+    <h1>Résultats</h1>
+
+    @if (winner) {
+      <section class="winner-card">
+        <span class="winner-card__label">Winner</span>
+        <strong>{{ winner.name }}</strong>
+        <span>{{ winner.score }} pts</span>
+      </section>
+    }
+  </header>
+
+  <section class="ranking-card">
+    <h2>Classement</h2>
+
+    <div class="ranking-list">
+      @for (player of ranking; track player.id; let index = $index) {
+        <article
+          class="ranking-item"
+          [class.ranking-item--winner]="index === 0"
+        >
+          <span class="ranking-item__rank">#{{ index + 1 }}</span>
+
+          <div class="ranking-item__player">
+            <strong>{{ player.name }}</strong>
+            <span>{{ player.score }} points</span>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <footer class="actions">
+    <button type="button" class="replay-button" (click)="replay()">
+      Rejouer
+    </button>
+
+    <button type="button" class="new-game-button" (click)="newGame()">
+      Nouvelle partie
+    </button>
+  </footer>
+</main>

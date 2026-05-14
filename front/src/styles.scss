@@ -1,1 +1,23 @@
 /* You can add global styles to this file, and also import other style files */
+@import url("https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Open+Sans:wght@600;700;800&display=swap");
+
+
+:host {
+  --black: #090909;
+  --blue: #1097ff;
+  --blue-dark: #0864d8;
+  --yellow: #ffe94a;
+  --pink: #d734ff;
+  --purple: #8727ff;
+  --green: #22d84f;
+  --orange: #ff9f1c;
+
+  display: block;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #0864d8;
+}
+
+body {
+  margin: 0;
+}

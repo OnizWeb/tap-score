@@ -1,0 +1,22 @@
+<main class="game-page">
+  <header class="game-header">
+    <h1>Tap Score</h1>
+
+    <button type="button" class="end-button" (click)="endGame()">
+      Fin
+    </button>
+  </header>
+
+  <section class="players-grid" [class]="'players-grid players-grid--' + players.length">
+    @for (player of players; track player.id) {
+      <button
+        type="button"
+        class="player-zone"
+        (click)="increment(player.id)"
+      >
+        <span class="player-zone__name">{{ player.name }}</span>
+        <strong class="player-zone__score">{{ player.score }}</strong>
+      </button>
+    }
+  </section>
+</main>

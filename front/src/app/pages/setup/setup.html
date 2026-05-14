@@ -1,0 +1,48 @@
+<main class="setup-page">
+  <h1>Tap Score</h1>
+
+  <section class="card setup-card">
+    <div class="player-picker">
+      <label>Nombre de joueurs</label>
+
+      <div class="player-count">
+        <button
+          type="button"
+          class="player-count__button"
+          (click)="updatePlayerCount(Math.max(minPlayers, playerCount - 1))"
+        >
+          -
+        </button>
+
+        <strong>{{ playerCount }}</strong>
+
+        <button
+          type="button"
+          class="player-count__button"
+          (click)="updatePlayerCount(Math.min(maxPlayers, playerCount + 1))"
+        >
+          +
+        </button>
+      </div>
+    </div>
+
+    <div class="players-list">
+      @for (player of playerNames; track $index) {
+        <label class="player-field">
+          <span>Joueur {{ $index + 1 }}</span>
+
+          <input
+            type="text"
+            maxlength="14"
+            [(ngModel)]="playerNames[$index]"
+            [placeholder]="'Pseudo ' + ($index + 1)"
+          />
+        </label>
+      }
+    </div>
+
+    <button type="button" class="launch-button" (click)="startGame()">
+      Lancer la partie
+    </button>
+  </section>
+</main>
