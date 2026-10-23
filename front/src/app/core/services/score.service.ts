@@ -13,9 +13,13 @@ export interface PlayerScore {
 export class ScoreService {
   private readonly storageKey = 'tap-score-current-game';
 
-  private readonly playersSubject = new BehaviorSubject<PlayerScore[]>(
-    this.loadFromStorage()
-  );
+  private readonly history: PlayerScore[][] = [];
+
+  private readonly canUndoSubject = new BehaviorSubject<boolean>(false);
+
+  readonly canUndo$ = this.canUndoSubject.asObservable();
+
+  private readonly playersSubject = new BehaviorSubject<PlayerScore[]>(this.loadFromStorage());
 
   readonly players$ = this.playersSubject.asObservable();
 
@@ -24,6 +28,7 @@ export class ScoreService {
   }
 
   setupPlayers(names: string[]): void {
+    this.clearHistory();
     const players = names
       .map((name) => name.trim())
       .filter(Boolean)
@@ -38,26 +43,43 @@ export class ScoreService {
   }
 
   incrementScore(playerId: string): void {
+    if (!this.players.some((player) => player.id === playerId)) {
+      return;
+    }
+
     const players = this.players.map((player) =>
-      player.id === playerId
-        ? { ...player, score: player.score + 1 }
-        : player
+      player.id === playerId ? { ...player, score: player.score + 1 } : player,
     );
 
-    this.setPlayers(players);
+    this.setPlayers(players, true);
   }
 
   decrementScore(playerId: string): void {
-    const players = this.players.map((player) =>
-      player.id === playerId
-        ? { ...player, score: Math.max(0, player.score - 1) }
-        : player
-    );
+    const player = this.players.find((player) => player.id === playerId);
 
-    this.setPlayers(players);
+    if (!player || player.score === 0) {
+      return;
+    }
+
+    const players = this.players.map((p) => (p.id === playerId ? { ...p, score: p.score - 1 } : p));
+
+    this.setPlayers(players, true);
+  }
+
+  undo(): void {
+    const previousPlayers = this.history.pop();
+
+    if (!previousPlayers) {
+      return;
+    }
+
+    this.setPlayers(previousPlayers);
+    this.canUndoSubject.next(this.history.length > 0);
   }
 
   resetScores(): void {
+    this.clearHistory();
+
     const players = this.players.map((player) => ({
       ...player,
       score: 0,
@@ -67,11 +89,17 @@ export class ScoreService {
   }
 
   clearGame(): void {
+    this.clearHistory();
     localStorage.removeItem(this.storageKey);
     this.playersSubject.next([]);
   }
 
-  private setPlayers(players: PlayerScore[]): void {
+  private setPlayers(players: PlayerScore[], saveHistory = false): void {
+    if (saveHistory) {
+      this.history.push(this.players.map((player) => ({ ...player })));
+      this.canUndoSubject.next(true);
+    }
+
     this.playersSubject.next(players);
     localStorage.setItem(this.storageKey, JSON.stringify(players));
   }
@@ -86,5 +114,10 @@ export class ScoreService {
     } catch {
       return [];
     }
+  }
+
+  private clearHistory(): void {
+    this.history.length = 0;
+    this.canUndoSubject.next(false);
   }
 }

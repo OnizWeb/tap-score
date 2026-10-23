@@ -1,19 +1,29 @@
 <main class="game-page">
   <header class="game-header">
-    <h1>Tap Score</h1>
-
-    <button type="button" class="end-button" (click)="endGame()">
-      Fin
+    <button type="button" class="cancel-button" [disabled]="!(canUndo$ | async)" (click)="undo()">
+      <svg
+        width="18"
+        height="15"
+        viewBox="0 0 18 15"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M16.2598 8.36987C16.2598 6.02409 14.3556 4.11987 12.0098 4.11987H1.00977C0.595552 4.11987 0.259766 3.78409 0.259766 3.36987C0.259766 2.95566 0.595552 2.61987 1.00977 2.61987H12.0098C15.184 2.61987 17.7598 5.19566 17.7598 8.36987C17.7598 11.5441 15.184 14.1199 12.0098 14.1199H4.00977C3.59555 14.1199 3.25977 13.7841 3.25977 13.3699C3.25977 12.9557 3.59555 12.6199 4.00977 12.6199H12.0098C14.3556 12.6199 16.2598 10.7157 16.2598 8.36987Z"
+          fill="currentColor"
+        />
+        <path
+          d="M2.77913 0.219562C3.07195 -0.0732591 3.54677 -0.0731158 3.83968 0.219562C4.13257 0.512456 4.13257 0.987216 3.83968 1.28011L1.80941 3.30941L3.83968 5.33968C4.13257 5.63257 4.13257 6.10733 3.83968 6.40023C3.54676 6.69285 3.07193 6.69303 2.77913 6.40023L0.219562 3.83968C-0.0731159 3.54677 -0.0732591 3.07195 0.219562 2.77913L2.77913 0.219562Z"
+          fill="currentColor"
+        />
+      </svg>
     </button>
+    <button type="button" class="end-button" (click)="endGame()">Fin</button>
   </header>
 
   <section class="players-grid" [class]="'players-grid players-grid--' + players.length">
     @for (player of players; track player.id) {
-      <button
-        type="button"
-        class="player-zone"
-        (click)="increment(player.id)"
-      >
+      <button type="button" class="player-zone" (click)="increment(player.id)">
         <span class="player-zone__name">{{ player.name }}</span>
         <strong class="player-zone__score">{{ player.score }}</strong>
       </button>

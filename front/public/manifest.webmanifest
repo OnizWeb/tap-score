@@ -1,6 +1,6 @@
 {
-  "name": "front",
-  "short_name": "front",
+  "name": "Tap Score",
+  "short_name": "tap_score",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
